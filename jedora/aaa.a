@@ -1,0 +1,83 @@
+1. Install Fedora using Netinstall. Select Minimal Install, create your user and enable administrator privileges. Don't install GNOME or KDE.
+2. Update Fedora:
+   bash
+   ```bash
+   sudo dnf upgrade --refresh -y
+   ```
+3. Install your Fedora package groups:
+   bash
+   ```bash
+   sudo dnf group install -y \
+     core \
+     fonts \
+     hardware-support \
+     multimedia \
+     networkmanager-submodules \
+     printing \
+     standard \
+     base-graphical \
+     input-methods \
+     admin-tools
+   ```
+4. Install Fedora system packages:
+   bash
+   ```bash
+   sudo dnf install -y \
+     nix \
+     nix-daemon \
+     git \
+     curl \
+     wget \
+     sddm \
+     NetworkManager \
+     pipewire \
+     pipewire-alsa \
+     pipewire-pulseaudio \
+     wireplumber \
+     xorg-x11-server-Xwayland \
+     xdg-desktop-portal \
+     xdg-desktop-portal-gtk
+   ```
+5. Configure Nix:
+   bash
+   ```bash
+   sudo mkdir -p /etc/nix
+   sudo tee /etc/nix/nix.conf <<'EOF'
+   experimental-features = nix-command flakes
+   EOF
+   ```
+6. Enable system services:
+   bash
+   ```bash
+   sudo systemctl enable NetworkManager
+   sudo systemctl enable sddm
+   sudo systemctl enable nix-daemon
+   sudo systemctl set-default graphical.target
+   ```
+7. Start the Nix daemon:
+   bash
+   ```bash
+   sudo systemctl start nix-daemon
+   ```
+8. Install Hyprland through Nix as your normal user:
+   bash
+   ```bash
+   nix profile install \
+     github:NixOS/nixpkgs/nixpkgs-unstable#hyprland \
+     github:NixOS/nixpkgs/nixpkgs-unstable#xdg-desktop-portal-hyprland
+   ```
+9. Install basic desktop utilities through Nix:
+   bash
+   ```bash
+   nix profile install \
+     github:NixOS/nixpkgs/nixpkgs-unstable#kitty \
+     github:NixOS/nixpkgs/nixpkgs-unstable#waybar \
+     github:NixOS/nixpkgs/nixpkgs-unstable#rofi-wayland
+   ```
+10. Reboot:
+    bash
+    ```bash
+    sudo reboot
+    ```
+
+Note: This installs the packages, but doesn't yet configure a Hyprland login session or graphics integration. We can do that separately afterward.
